@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Little India, told slowly · A Heritage Walk in Singapore</title>
+<meta name="description" content="A two-hour walk through one of Singapore's most layered neighbourhoods — temples, garlands, spice shops, hidden tastes, and the migrant stories that still shape its streets.">
+<meta property="og:title" content="Little India, told slowly.">
+<meta property="og:description" content="A warm, sensory two-hour heritage walk through Little India and Farrer Park.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..700,0..100,0..1&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper: #F1E6CE;
+    --paper-warm: #EFDFC0;
+    --ink: #2A1410;
+    --ink-soft: #5B3F30;
+    --vermilion: #C9311C;
+    --vermilion-deep: #8E1F10;
+    --marigold: #E89B2C;
+    --indigo: #1F2D44;
+    --peacock: #1F4F47;
+    --rule: rgba(42, 20, 16, 0.18);
+    --rule-soft: rgba(42, 20, 16, 0.10);
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+
+  body{
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Fraunces', Georgia, serif;
+    font-variation-settings: "opsz" 14, "SOFT" 50, "WONK" 0;
+    font-weight: 400;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  /* paper grain — multiplied SVG noise */
+  body::before{
+    content:"";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 100;
+    opacity: 0.35;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.16 0 0 0 0 0.08 0 0 0 0 0.06 0 0 0 0.18 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  }
+
+  /* faint vertical baseline rule on the left margin (editorial guide) */
+  .page-frame{
+    position: fixed;
+    top: 0; bottom: 0;
+    left: 50%;
+    width: min(1240px, 100vw);
+    transform: translateX(-50%);
+    pointer-events: none;
+    z-index: 1;
+    border-left: 1px solid var(--rule-soft);
+    border-right: 1px solid var(--rule-soft);
+  }
+  @media (max-width: 900px){ .page-frame{ display:none } }
+
+  .mono{
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+  }
+
+  .display{
+    font-family: 'Fraunces', Georgia, serif;
+    font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1;
+    font-weight: 500;
+    line-height: 0.92;
+    letter-spacing: -0.025em;
+  }
+
+  .wrap{
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 36px;
+    position: relative;
+    z-index: 2;
+  }
+  @media (max-width: 600px){ .wrap{ padding: 0 22px } }
+
+  /* ─── HEADER STRIP ────────────────────────────────── */
+  .top-strip{
+    border-bottom: 1px solid var(--rule);
+    padding: 14px 0;
+    background: var(--paper-warm);
+    position: relative;
+    z-index: 3;
+  }
+  .top-strip .inner{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.7rem;
+    color: var(--ink-soft);
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+  }
+  .top-strip .mark{
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.6em;
+  }
+  .top-strip .mark b{
+    color: var(--vermilion);
+    font-weight: 500;
+  }
+  .top-strip .right{ display: flex; gap: 1.6rem }
+  @media (max-width: 700px){ .top-strip .right span:nth-child(2){ display:none } }
+
+  /* ─── HERO ────────────────────────────────────────── */
+  .hero{
+    padding: 90px 0 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-grid{
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.4rem;
+    position: relative;
+  }
+  .hero .issue{
+    color: var(--vermilion);
+    font-size: 0.78rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8em;
+    margin-bottom: 2.2rem;
+  }
+  .hero .issue::before, .hero .issue::after{
+    content:"";
+    width: 32px; height: 1px;
+    background: var(--vermilion);
+    opacity: 0.7;
+  }
+  .hero h1{
+    font-family: 'Fraunces', Georgia, serif;
+    font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1;
+    font-weight: 400;
+    font-size: clamp(3.6rem, 12vw, 11rem);
+    line-height: 0.86;
+    letter-spacing: -0.035em;
+    color: var(--ink);
+    margin-bottom: 0.4em;
+  }
+  .hero h1 .em{
+    font-style: italic;
+    font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1;
+    color: var(--vermilion);
+  }
+  .hero h1 .amp{
+    font-style: italic;
+    font-weight: 300;
+    color: var(--marigold);
+    font-size: 0.7em;
+    vertical-align: 0.05em;
+    padding: 0 0.05em;
+  }
+
+  .hero .deck{
+    max-width: 640px;
+    font-size: clamp(1.05rem, 1.6vw, 1.35rem);
+    line-height: 1.5;
+    color: var(--ink-soft);
+    font-style: italic;
+    font-variation-settings: "opsz" 24, "SOFT" 80;
+    margin-top: 1.4rem;
+    padding-left: 1.2rem;
+    border-left: 2px solid var(--vermilion);
+  }
+
+  .hero .meta{
+    margin-top: 3rem;
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+    align-items: center;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--ink-soft);
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    padding: 1.2rem 0;
+  }
+  .hero .meta b{ color: var(--ink); font-weight: 500 }
+  .hero .meta span{ display:inline-flex; align-items:baseline; gap: 0.5em }
+  .hero .meta .sep{
+    color: var(--vermilion);
+    font-family: 'Fraunces', serif;
+    font-size: 1.1rem;
+    line-height: 0;
+    transform: translateY(0.2em);
+  }
+
+  /* ornament SVGs */
+  .ornament-marigold{
+    position: absolute;
+    right: -40px;
+    top: 80px;
+    width: 220px;
+    height: 220px;
+    opacity: 0.85;
+    pointer-events: none;
+    animation: drift 32s ease-in-out infinite alternate;
+  }
+  @keyframes drift {
+    from{ transform: rotate(-2deg) translateY(0) }
+    to{ transform: rotate(3deg) translateY(-12px) }
+  }
+  @media (max-width: 900px){ .ornament-marigold{ width: 140px; right: -20px; top: 30px; opacity: 0.5 } }
+
+  /* marquee */
+  .marquee{
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    background: var(--paper-warm);
+    overflow: hidden;
+    padding: 14px 0;
+    position: relative;
+    z-index: 2;
+  }
+  .marquee-track{
+    display: inline-flex;
+    gap: 3rem;
+    white-space: nowrap;
+    animation: scroll-x 60s linear infinite;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
+    color: var(--ink-soft);
+  }
+  .marquee-track span{ display: inline-flex; align-items: center; gap: 3rem }
+  .marquee-track i{ color: var(--vermilion); font-style: normal; transform: translateY(-1px) }
+  @keyframes scroll-x { from { transform: translateX(0) } to { transform: translateX(-50%) } }
+
+  /* ─── SECTION SCAFFOLD ──────────────────────────── */
+  section{
+    padding: 110px 0;
+    position: relative;
+  }
+  .section-header{
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 2.4rem;
+    align-items: baseline;
+    margin-bottom: 3.4rem;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 1.2rem;
+  }
+  .section-header .num{
+    color: var(--vermilion);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.24em;
+  }
+  .section-header h2{
+    font-family: 'Fraunces', Georgia, serif;
+    font-variation-settings: "opsz" 144, "SOFT" 80, "WONK" 1;
+    font-weight: 400;
+    font-style: italic;
+    font-size: clamp(2.2rem, 4.8vw, 4rem);
+    line-height: 0.98;
+    letter-spacing: -0.022em;
+  }
+  @media (max-width: 700px){
+    .section-header{ grid-template-columns: 1fr; gap: 0.6rem }
+    .section-header .num{ margin-bottom: 0.6rem }
+  }
+
+  .lede{
+    max-width: 660px;
+    font-size: 1.16rem;
+    line-height: 1.55;
+    margin-bottom: 1.4rem;
+    color: var(--ink);
+  }
+  .body p{
+    max-width: 660px;
+    margin-bottom: 1.1rem;
+    color: var(--ink-soft);
+    font-size: 1.04rem;
+    font-variation-settings: "opsz" 14, "SOFT" 30;
+  }
+  .body strong{ color: var(--ink); font-weight: 500 }
+
+  .pull{
+    font-family: 'Fraunces', Georgia, serif;
+    font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1;
+    font-weight: 300;
+    font-style: italic;
+    font-size: clamp(1.6rem, 3vw, 2.6rem);
+    line-height: 1.18;
+    color: var(--ink);
+    margin: 2.6rem 0 2.2rem;
+    max-width: 800px;
+    position: relative;
+    padding-left: 1.8rem;
+  }
+  .pull::before{
+    content: "“";
+    position: absolute;
+    left: -0.1rem;
+    top: -0.4em;
+    color: var(--vermilion);
+    font-size: 4.2em;
+    font-style: normal;
+    line-height: 1;
+  }
+
+  /* ─── FEELS GRID — editorial four-column ───────── */
+  .feels{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+  .feel{
+    padding: 2.4rem 1.6rem;
+    border-right: 1px solid var(--rule);
+    position: relative;
+  }
+  .feel:last-child{ border-right: none }
+  .feel .ico{
+    color: var(--vermilion);
+    margin-bottom: 1.4rem;
+    display: block;
+    width: 36px; height: 36px;
+  }
+  .feel h3{
+    font-family: 'Fraunces', serif;
+    font-variation-settings: "opsz" 144, "SOFT" 60, "WONK" 1;
+    font-weight: 400;
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.8rem;
+    color: var(--ink);
+  }
+  .feel p{
+    font-size: 0.96rem;
+    line-height: 1.5;
+    color: var(--ink-soft);
+  }
+  @media (max-width: 900px){
+    .feels{ grid-template-columns: repeat(2, 1fr) }
+    .feel:nth-child(2){ border-right: none }
+    .feel:nth-child(1), .feel:nth-child(2){ border-bottom: 1px solid var(--rule) }
+  }
+  @media (max-width: 520px){
+    .feels{ grid-template-columns: 1fr }
+    .feel{ border-right: none; border-bottom: 1px solid var(--rule) }
+    .feel:last-child{ border-bottom: none }
+  }
+
+  /* ─── HOURS — sun & moon ─────────────────────── */
+  .hours{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+  .hour{
+    padding: 2.6rem 2rem;
+    position: relative;
+  }
+  .hour:first-child{ border-right: 1px solid var(--rule) }
+  .hour .glyph{ width: 56px; height: 56px; margin-bottom: 1.2rem; display: block }
+  .hour h3{
+    font-family: 'Fraunces', serif;
+    font-variation-settings: "opsz" 96, "SOFT" 80;
+    font-weight: 400;
+    font-size: 1.6rem;
+    margin-bottom: 0.2rem;
+  }
+  .hour .when{
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--vermilion);
+    margin-bottom: 1.4rem;
+    display: block;
+  }
+  .hour ul{ list-style: none }
+  .hour li{
+    padding: 0.55rem 0;
+    border-top: 1px dashed var(--rule-soft);
+    font-size: 0.99rem;
+    color: var(--ink-soft);
+    display: grid;
+    grid-template-columns: 18px 1fr;
+    gap: 0.6rem;
+  }
+  .hour li:first-child{ border-top: none }
+  .hour li::before{
+    content: "·";
+    color: var(--vermilion);
+    font-weight: 700;
+    font-size: 1.3rem;
+    line-height: 0.9;
+  }
+  @media (max-width: 700px){
+    .hours{ grid-template-columns: 1fr }
+    .hour:first-child{ border-right: none; border-bottom: 1px solid var(--rule) }
+  }
+
+  /* ─── STOPS — editorial timeline ───────────────── */
+  .stops{ margin-top: 1rem }
+  .stop{
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 2.4rem;
+    padding: 3rem 0;
+    border-top: 1px solid var(--rule);
+    align-items: start;
+  }
+  .stop:last-child{ border-bottom: 1px solid var(--rule) }
+  .stop .roman{
+    font-family: 'Fraunces', serif;
+    font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1;
+    font-weight: 300;
+    font-style: italic;
+    font-size: clamp(4.5rem, 9vw, 7.5rem);
+    line-height: 0.85;
+    color: var(--vermilion);
+    letter-spacing: -0.04em;
+  }
+  .stop .roman small{
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-style: normal;
+    font-size: 0.7rem;
+    color: var(--ink-soft);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    margin-top: 0.4rem;
+  }
+  .stop .body-content h3{
+    font-family: 'Fraunces', serif;
+    font-variation-settings: "opsz" 96, "SOFT" 60, "WONK" 1;
+    font-weight: 400;
+    font-style: italic;
+    font-size: clamp(1.6rem, 3vw, 2.3rem);
+    line-height: 1.1;
+    letter-spacing: -0.018em;
+    margin-bottom: 1rem;
+    color: var(--ink);
+    max-width: 540px;
+  }
+  .stop .body-content p{
+    font-size: 1.04rem;
+    line-height: 1.6;
+    color: var(--ink-soft);
+    max-width: 600px;
+  }
+  .stop .body-content p strong{ color: var(--vermilion); font-weight: 500 }
+  @media (max-width: 700px){
+    .stop{ grid-template-columns: 1fr; gap: 1rem }
+  }
+
+  /* ─── ROUTE SVG ───────────────────────────────── */
+  .route-block{ margin-top: 2rem }
+  .route-svg{
+    width: 100%;
+    height: auto;
+    max-width: 980px;
+    margin: 0 auto;
+    display: block;
+  }
+  .route-svg .stop-marker, .route-svg .meeting-point{ cursor: pointer; transition: opacity 0.2s, transform 0.25s ease }
+  .route-svg .stop-marker:hover, .route-svg .meeting-point:hover{ opacity: 1 }
+  .route-svg .stop-marker:hover > circle:first-of-type{ filter: drop-shadow(0 2px 6px rgba(201,49,28,0.35)) }
+
+  /* custom tooltip */
+  .route-tip{
+    position: fixed;
+    z-index: 50;
+    pointer-events: none;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 0.7rem 0.95rem 0.8rem;
+    max-width: 260px;
+    opacity: 0;
+    transform: translate(-50%, -100%) translateY(-14px);
+    transition: opacity 0.18s ease, transform 0.18s ease;
+    border: 1px solid var(--vermilion);
+    box-shadow: 4px 4px 0 rgba(201, 49, 28, 0.85);
+  }
+  .route-tip.in{ opacity: 1; transform: translate(-50%, -100%) translateY(-22px) }
+  .route-tip .label{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.62rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--marigold);
+    margin-bottom: 0.35rem;
+    display: block;
+  }
+  .route-tip .moment{
+    font-family: 'Fraunces', serif;
+    font-variation-settings: "opsz" 36, "SOFT" 80;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 0.98rem;
+    line-height: 1.3;
+  }
+  .route-tip::after{
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -7px;
+    transform: translateX(-50%) rotate(45deg);
+    width: 12px; height: 12px;
+    background: var(--ink);
+    border-right: 1px solid var(--vermilion);
+    border-bottom: 1px solid var(--vermilion);
+  }
+  .route-caption{
+    text-align: center;
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--ink-soft);
+    margin-top: 1.6rem;
+  }
+
+  /* ─── TASTES — editorial list ─────────────────── */
+  .tastes{ margin-top: 1rem }
+  .taste{
+    display: grid;
+    grid-template-columns: 80px 1fr 200px;
+    gap: 2rem;
+    padding: 1.8rem 0;
+    border-top: 1px solid var(--rule-soft);
+    align-items: baseline;
+  }
+  .taste:last-child{ border-bottom: 1px solid var(--rule-soft) }
+  .taste .num{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.74rem;
+    color: var(--vermilion);
+    letter-spacing: 0.15em;
+  }
+  .taste h3{
+    font-family: 'Fraunces', serif;
+    font-variation-settings: "opsz" 96, "SOFT" 60, "WONK" 1;
+    font-weight: 400;
+    font-style: italic;
+    font-size: clamp(1.3rem, 2.4vw, 1.85rem);
+    line-height: 1.2;
+    color: var(--ink);
+  }
+  .taste p{
+    font-size: 0.92rem;
+    line-height: 1.5;
+    color: var(--ink-soft);
+  }
+  @media (max-width: 800px){
+    .taste{ grid-template-columns: 60px 1fr; }
+    .taste p{ grid-column: 2 }
+  }
+
+  /* ─── DUAL CARDS (who/who-not) ───────────────── */
+  .dual{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+  .dual-card{
+    padding: 2.4rem 2rem;
+  }
+  .dual-card:first-child{ border-right: 1px solid var(--rule) }
+  .dual-card .head{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--vermilion);
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    margin-bottom: 1.4rem;
+  }
+  .dual-card.no .head{ color: var(--ink-soft) }
+  .dual-card ul{ list-style: none }
+  .dual-card li{
+    padding: 0.7rem 0;
+    border-top: 1px dashed var(--rule-soft);
+    font-size: 1.02rem;
+    color: var(--ink-soft);
+    line-height: 1.5;
+  }
+  .dual-card li:first-child{ border-top: none }
+  .dual-card.yes li::before{ content: "✓  "; color: var(--vermilion); font-weight: 500 }
+  .dual-card.no li::before{ content: "✗  "; color: var(--ink-soft); opacity: 0.6 }
+  @media (max-width: 700px){
+    .dual{ grid-template-columns: 1fr }
+    .dual-card:first-child{ border-right: none; border-bottom: 1px solid var(--rule) }
+  }
+
+  /* ─── BRING ────────────────────────────────────── */
+  .bring{
+    background: var(--paper-warm);
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    padding: 4.5rem 0;
+  }
+  .bring p{
+    max-width: 680px;
+    font-family: 'Fraunces', serif;
+    font-variation-settings: "opsz" 36, "SOFT" 80;
+    font-weight: 300;
+    font-style: italic;
+    font-size: clamp(1.2rem, 2vw, 1.6rem);
+    line-height: 1.45;
+    color: var(--ink);
+  }
+
+  /* ─── CTA ──────────────────────────────────────── */
+  .cta{
+    padding: 130px 0 100px;
+    background:
+      radial-gradient(circle at 30% 30%, rgba(232, 155, 44, 0.18), transparent 60%),
+      radial-gradient(circle at 70% 70%, rgba(201, 49, 28, 0.15), transparent 60%),
+      var(--paper-warm);
+    text-align: left;
+    border-top: 1px solid var(--rule);
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-grid{
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 3rem;
+    align-items: end;
+  }
+  .cta h2{
+    font-family: 'Fraunces', serif;
+    font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1;
+    font-weight: 400;
+    font-size: clamp(2.6rem, 6vw, 5.4rem);
+    line-height: 0.94;
+    letter-spacing: -0.025em;
+    margin-bottom: 1.4rem;
+  }
+  .cta h2 em{ color: var(--vermilion); font-style: italic }
+  .cta p{
+    max-width: 460px;
+    color: var(--ink-soft);
+    font-size: 1.04rem;
+    line-height: 1.55;
+  }
+  .cta p strong{ color: var(--ink); font-weight: 500 }
+  .btn{
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 1.15rem 2.2rem;
+    background: var(--vermilion);
+    color: var(--paper);
+    text-decoration: none;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
+    border-radius: 0;
+    border: 1px solid var(--vermilion-deep);
+    transition: all 0.2s ease;
+    position: relative;
+  }
+  .btn:hover{
+    background: var(--ink);
+    border-color: var(--ink);
+    transform: translate(-2px, -2px);
+    box-shadow: 4px 4px 0 var(--vermilion);
+  }
+  .btn .arrow{
+    transition: transform 0.2s;
+    font-family: 'Fraunces', serif;
+    font-size: 1.2rem;
+    text-transform: none;
+    line-height: 0.6;
+  }
+  .btn:hover .arrow{ transform: translateX(4px) }
+  .cta-meta{
+    margin-top: 1.6rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--ink-soft);
+  }
+  @media (max-width: 800px){
+    .cta-grid{ grid-template-columns: 1fr; gap: 2rem }
+  }
+
+  /* ─── FOOTER ──────────────────────────────────── */
+  footer{
+    padding: 3rem 0 4rem;
+    border-top: 1px solid var(--rule);
+    background: var(--paper);
+  }
+  .foot-grid{
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 1rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--ink-soft);
+  }
+  .foot-grid b{ color: var(--vermilion); font-weight: 500 }
+
+  /* ─── kolam divider ──────────────────────────── */
+  .kolam{
+    display: block;
+    margin: 0 auto;
+    width: 80px;
+    height: 30px;
+    color: var(--vermilion);
+    opacity: 0.7;
+  }
+
+  /* ─── reveal animation ──────────────────────── */
+  .reveal{
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.9s ease, transform 0.9s ease;
+  }
+  .reveal.in{
+    opacity: 1;
+    transform: translateY(0);
+  }
+  /* hero stagger */
+  .hero .issue{ animation: fade-up 0.8s 0.05s both }
+  .hero h1{ animation: fade-up 1s 0.15s both }
+  .hero .deck{ animation: fade-up 1s 0.45s both }
+  .hero .meta{ animation: fade-up 1s 0.7s both }
+  @keyframes fade-up{
+    from{ opacity: 0; transform: translateY(28px) }
+    to{ opacity: 1; transform: translateY(0) }
+  }
+
+  /* selection */
+  ::selection{ background: var(--vermilion); color: var(--paper) }
+</style>
+</head>
+<body>
+
+<div class="page-frame" aria-hidden="true"></div>
+
+<div class="top-strip">
+  <div class="wrap">
+    <div class="inner mono">
+      <span class="mark"><b>★</b> SLOW PRESS · NO. 01</span>
+      <div class="right">
+        <span>Singapore · 1°18′N</span>
+        <span>2 hr walk</span>
+        <span>Est. 1 km/hr</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="issue mono">Singapore — A Heritage Walk through Little India &amp; Farrer Park</p>
+    <h1>
+      Little India, <br>
+      told <span class="em">slowly</span>.
+    </h1>
+    <p class="deck">A two-hour walk through one of Singapore's most layered neighbourhoods — temples, garlands, spice shops, hidden tastes, and the migrant stories that still shape its streets.</p>
+    <div class="meta mono">
+      <span><b>02</b> hours</span>
+      <span class="sep">✦</span>
+      <span><b>08–10</b> AM <span class="sep">/</span> <b>06–08</b> PM</span>
+      <span class="sep">✦</span>
+      <span>Small group, <b>2–6</b> guests</span>
+      <span class="sep">✦</span>
+      <span>Coffee &amp; bites <b>included</b></span>
+    </div>
+
+    <!-- marigold ornament — hand-drawn radial flower -->
+    <svg class="ornament-marigold" viewBox="0 0 240 240" aria-hidden="true">
+      <g fill="none" stroke="#C9311C" stroke-width="1.2" opacity="0.85">
+        <circle cx="120" cy="120" r="14"/>
+        <circle cx="120" cy="120" r="34"/>
+        <circle cx="120" cy="120" r="58"/>
+        <circle cx="120" cy="120" r="84"/>
+        <circle cx="120" cy="120" r="108"/>
+      </g>
+      <g stroke="#E89B2C" stroke-width="1.4" fill="none">
+        <!-- petal star -->
+        <g transform="translate(120 120)">
+          <g id="petal-set">
+            <path d="M0 -100 Q10 -60 0 -34 Q-10 -60 0 -100 Z" fill="#E89B2C" opacity="0.55"/>
+          </g>
+          <use href="#petal-set" transform="rotate(30)"/>
+          <use href="#petal-set" transform="rotate(60)"/>
+          <use href="#petal-set" transform="rotate(90)"/>
+          <use href="#petal-set" transform="rotate(120)"/>
+          <use href="#petal-set" transform="rotate(150)"/>
+          <use href="#petal-set" transform="rotate(180)"/>
+          <use href="#petal-set" transform="rotate(210)"/>
+          <use href="#petal-set" transform="rotate(240)"/>
+          <use href="#petal-set" transform="rotate(270)"/>
+          <use href="#petal-set" transform="rotate(300)"/>
+          <use href="#petal-set" transform="rotate(330)"/>
+        </g>
+      </g>
+      <circle cx="120" cy="120" r="9" fill="#C9311C"/>
+    </svg>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track mono">
+    <span>SERANGOON RD <i>✦</i> KERBAU RD <i>✦</i> BELILIOS LANE <i>✦</i> HINDOO RD <i>✦</i> DUNLOP ST <i>✦</i> CAMPBELL LN <i>✦</i> CUFF RD <i>✦</i> RACE COURSE RD <i>✦</i> BIRCH RD <i>✦</i> </span>
+    <span>SERANGOON RD <i>✦</i> KERBAU RD <i>✦</i> BELILIOS LANE <i>✦</i> HINDOO RD <i>✦</i> DUNLOP ST <i>✦</i> CAMPBELL LN <i>✦</i> CUFF RD <i>✦</i> RACE COURSE RD <i>✦</i> BIRCH RD <i>✦</i> </span>
+  </div>
+</div>
+
+<!-- ─── PROMISE ──────────────────────────────── -->
+<section>
+  <div class="wrap">
+    <div class="section-header reveal">
+      <span class="num mono">§ I &middot; The Promise</span>
+      <h2>Not a checklist. <br>A walk.</h2>
+    </div>
+    <div class="reveal">
+      <p class="pull">You'll understand this neighbourhood like someone who has taken the time to really look.</p>
+      <div class="body">
+        <p>Most tours here move fast. They name things. They tick boxes. <strong>This one moves at the pace of a long Saturday morning</strong> — pausing where a doorway tells a story, where a temple bell still keeps time, where the smell of cardamom marks a corner more reliably than the street sign.</p>
+        <p>You'll leave with a feeling for the place — and a small, quiet list of spots worth coming back to alone.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FEELS ───────────────────────────────── -->
+<section style="padding-top: 0">
+  <div class="wrap">
+    <div class="section-header reveal">
+      <span class="num mono">§ II &middot; Sensorium</span>
+      <h2>What you'll <br>feel.</h2>
+    </div>
+    <div class="feels reveal">
+      <div class="feel">
+        <svg class="ico" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.2">
+          <circle cx="18" cy="18" r="6" fill="currentColor"/>
+          <g><circle cx="18" cy="6" r="2"/><circle cx="18" cy="30" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="30" cy="18" r="2"/><circle cx="9.5" cy="9.5" r="2"/><circle cx="26.5" cy="26.5" r="2"/><circle cx="9.5" cy="26.5" r="2"/><circle cx="26.5" cy="9.5" r="2"/></g>
+        </svg>
+        <h3>Colour</h3>
+        <p>Saffron, marigold, deep red, the faded ochre of old shophouses against bright morning light.</p>
+      </div>
+      <div class="feel">
+        <svg class="ico" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.2">
+          <path d="M18 4 Q22 12 18 18 Q14 12 18 4 Z" fill="currentColor" opacity="0.6"/>
+          <path d="M18 32 Q14 24 18 18 Q22 24 18 32 Z" fill="currentColor" opacity="0.6"/>
+          <path d="M4 18 Q12 14 18 18 Q12 22 4 18 Z" fill="currentColor" opacity="0.4"/>
+          <path d="M32 18 Q24 22 18 18 Q24 14 32 18 Z" fill="currentColor" opacity="0.4"/>
+          <circle cx="18" cy="18" r="3" fill="currentColor"/>
+        </svg>
+        <h3>Aroma</h3>
+        <p>Crushed jasmine, ghee on a hot tawa, sandalwood smoke drifting from a temple courtyard.</p>
+      </div>
+      <div class="feel">
+        <svg class="ico" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.4">
+          <path d="M6 22 Q9 14 12 22 T18 22 T24 22 T30 22"/>
+          <circle cx="6" cy="22" r="1.5" fill="currentColor"/>
+          <circle cx="30" cy="22" r="1.5" fill="currentColor"/>
+          <path d="M14 8 L14 16 M22 8 L22 14" stroke-linecap="round"/>
+        </svg>
+        <h3>Sound</h3>
+        <p>A hand-bell. A devotional song from a doorway. The clink of a brass tumbler on tin.</p>
+      </div>
+      <div class="feel">
+        <svg class="ico" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.2">
+          <path d="M6 28 L18 6 L30 28 Z"/>
+          <path d="M11 24 L18 14 L25 24 Z" fill="currentColor" opacity="0.7"/>
+          <circle cx="18" cy="20" r="1.5" fill="currentColor"/>
+          <path d="M14 28 L14 32 M22 28 L22 32" stroke-linecap="round"/>
+        </svg>
+        <h3>Story</h3>
+        <p>Migrant routes, old trades, three faiths on one street, and the families who never left.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── HOURS ──────────────────────────────── -->
+<section>
+  <div class="wrap">
+    <div class="section-header reveal">
+      <span class="num mono">§ III &middot; Two Hours, Two Moods</span>
+      <h2>Choose <br>your hour.</h2>
+    </div>
+    <div class="reveal" style="max-width: 660px; margin-bottom: 2rem">
+      <p class="body" style="color: var(--ink-soft); font-size: 1.08rem">Two slots a day, two very different moods. Pick the one that fits your travel rhythm.</p>
+    </div>
+    <div class="hours reveal">
+      <div class="hour">
+        <svg class="glyph" viewBox="0 0 56 56" fill="none">
+          <circle cx="28" cy="28" r="9" fill="#E89B2C"/>
+          <g stroke="#E89B2C" stroke-width="1.6" stroke-linecap="round">
+            <line x1="28" y1="6" x2="28" y2="14"/>
+            <line x1="28" y1="42" x2="28" y2="50"/>
+            <line x1="6" y1="28" x2="14" y2="28"/>
+            <line x1="42" y1="28" x2="50" y2="28"/>
+            <line x1="12" y1="12" x2="17" y2="17"/>
+            <line x1="39" y1="39" x2="44" y2="44"/>
+            <line x1="44" y1="12" x2="39" y2="17"/>
+            <line x1="12" y1="44" x2="17" y2="39"/>
+          </g>
+        </svg>
+        <h3 style="font-style: italic">Morning</h3>
+        <span class="when mono">08:00 — 10:00</span>
+        <ul>
+          <li>The neighbourhood waking up</li>
+          <li>Morning prayers at the temple</li>
+          <li>Fresh-strung garlands hitting the racks</li>
+          <li>Filter coffee just brewed</li>
+          <li>Cooler air, softer light — best for photos</li>
+        </ul>
+      </div>
+      <div class="hour">
+        <svg class="glyph" viewBox="0 0 56 56" fill="none">
+          <path d="M40 12 A18 18 0 1 0 44 38 A14 14 0 1 1 40 12 Z" fill="#1F2D44"/>
+          <circle cx="14" cy="10" r="1" fill="#1F2D44"/>
+          <circle cx="22" cy="46" r="1" fill="#1F2D44"/>
+          <circle cx="48" cy="48" r="1" fill="#1F2D44"/>
+        </svg>
+        <h3 style="font-style: italic">Evening</h3>
+        <span class="when mono">18:00 — 20:00</span>
+        <ul>
+          <li>Gopuram towers lit up</li>
+          <li>Evening aarti at the temple</li>
+          <li>Shophouse lights coming on</li>
+          <li>The chai-hour wind-down</li>
+          <li>Magic-hour photographs</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── ROUTE & STOPS ─────────────────────── -->
+<section>
+  <div class="wrap">
+    <div class="section-header reveal">
+      <span class="num mono">§ IV &middot; The Route</span>
+      <h2>Four stops. <br>One slow arc.</h2>
+    </div>
+    <div class="reveal" style="max-width: 660px; margin-bottom: 2.4rem">
+      <p class="body" style="color: var(--ink-soft); font-size: 1.08rem">Each stop is roughly thirty minutes — enough to look without rushing, short enough to keep moving.</p>
+    </div>
+
+    <!-- ROUTE SVG -->
+    <div class="route-block reveal">
+      <svg class="route-svg" viewBox="0 0 600 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="map-title">
+        <title id="map-title">Stylised route map of the heritage walk — four stops, NW to SE arc</title>
+        <!-- baseline grid -->
+        <g stroke="rgba(42,20,16,0.07)" stroke-width="0.5" fill="none">
+          <line x1="0" y1="90" x2="600" y2="90"/>
+          <line x1="0" y1="180" x2="600" y2="180"/>
+          <line x1="0" y1="270" x2="600" y2="270"/>
+          <line x1="150" y1="0" x2="150" y2="360"/>
+          <line x1="300" y1="0" x2="300" y2="360"/>
+          <line x1="450" y1="0" x2="450" y2="360"/>
+        </g>
+
+        <!-- streets -->
+        <path d="M580 40 L 100 340" stroke="#5B3F30" stroke-width="6" stroke-linecap="round" opacity="0.18"/>
+        <text x="495" y="55" font-family="JetBrains Mono, monospace" font-size="9" fill="#5B3F30" font-weight="500" opacity="0.9" letter-spacing="1.2">SERANGOON RD</text>
+
+        <line x1="60" y1="120" x2="370" y2="120" stroke="#5B3F30" stroke-width="2.5" opacity="0.22"/>
+        <text x="70" y="115" font-family="JetBrains Mono, monospace" font-size="8" fill="#5B3F30" opacity="0.7" letter-spacing="1">KERBAU RD</text>
+
+        <line x1="120" y1="180" x2="430" y2="180" stroke="#5B3F30" stroke-width="2" opacity="0.18"/>
+        <line x1="120" y1="215" x2="430" y2="215" stroke="#5B3F30" stroke-width="2" opacity="0.18"/>
+        <line x1="120" y1="250" x2="430" y2="250" stroke="#5B3F30" stroke-width="2" opacity="0.18"/>
+        <text x="125" y="175" font-family="JetBrains Mono, monospace" font-size="7" fill="#5B3F30" opacity="0.6" letter-spacing="1">BELILIOS LN</text>
+        <text x="125" y="210" font-family="JetBrains Mono, monospace" font-size="7" fill="#5B3F30" opacity="0.6" letter-spacing="1">HINDOO RD</text>
+        <text x="125" y="245" font-family="JetBrains Mono, monospace" font-size="7" fill="#5B3F30" opacity="0.6" letter-spacing="1">DUNLOP ST</text>
+
+        <line x1="370" y1="170" x2="370" y2="270" stroke="#5B3F30" stroke-width="2" opacity="0.22"/>
+
+        <!-- compass -->
+        <g transform="translate(545 305)">
+          <circle r="22" fill="#F1E6CE" stroke="#5B3F30" stroke-width="1" opacity="0.6"/>
+          <text x="0" y="-8" text-anchor="middle" font-family="Fraunces, serif" font-size="13" fill="#C9311C" font-weight="600" font-style="italic">N</text>
+          <path d="M 0 -3 L -5 9 L 0 5 L 5 9 Z" fill="#C9311C"/>
+        </g>
+
+        <!-- route line -->
+        <path d="M 70 78 Q 95 105 115 130 Q 200 165 270 215 Q 340 245 400 285 L 450 320"
+              stroke="#C9311C" stroke-width="2.5" stroke-dasharray="6 4" fill="none" opacity="0.85"/>
+
+        <!-- meeting point -->
+        <g class="meeting-point" transform="translate(70 70)" data-label="Meeting Point" data-moment="Where it begins. Little India MRT, Exit E — arrive five minutes early.">
+          <circle r="11" fill="#1F4F47" stroke="#F1E6CE" stroke-width="2.5"/>
+          <text x="0" y="3.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#F1E6CE" font-weight="700">M</text>
+          <text x="18" y="-1" font-family="JetBrains Mono, monospace" font-size="9" fill="#2A1410" font-weight="600" letter-spacing="1">MEETING POINT</text>
+          <text x="18" y="11" font-family="Fraunces, serif" font-style="italic" font-size="10" fill="#5B3F30">Little India MRT · Exit E</text>
+        </g>
+
+        <!-- stops -->
+        <g class="stop-marker" transform="translate(140 140)" data-label="Stop I · 30 min" data-moment="A pastel rainbow at the corner — colour does the introducing.">
+          <circle r="20" fill="#F1E6CE" stroke="#C9311C" stroke-width="2.5"/>
+          <text x="0" y="6" text-anchor="middle" font-family="Fraunces, serif" font-size="18" font-weight="500" fill="#C9311C" font-style="italic">I</text>
+          <text x="0" y="34" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="#2A1410" font-weight="600" letter-spacing="1">HERITAGE HOUSE</text>
+          <text x="0" y="46" text-anchor="middle" font-family="Fraunces, serif" font-style="italic" font-size="9" fill="#5B3F30">30 min</text>
+        </g>
+
+        <g class="stop-marker" transform="translate(280 215)" data-label="Stop II · 30 min" data-moment="Garland fingers, gold-weigher's loupe, fresh paint over old stone.">
+          <circle r="20" fill="#F1E6CE" stroke="#E89B2C" stroke-width="2.5"/>
+          <text x="0" y="6" text-anchor="middle" font-family="Fraunces, serif" font-size="16" font-weight="500" fill="#E89B2C" font-style="italic">II</text>
+          <text x="0" y="34" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="#2A1410" font-weight="600" letter-spacing="1">MURALS &amp; TRADES</text>
+          <text x="0" y="46" text-anchor="middle" font-family="Fraunces, serif" font-style="italic" font-size="9" fill="#5B3F30">30 min</text>
+        </g>
+
+        <g class="stop-marker" transform="translate(400 285)" data-label="Stop III · 30 min" data-moment="Bell, sandalwood smoke, bare feet on cool tile.">
+          <circle r="20" fill="#F1E6CE" stroke="#1F2D44" stroke-width="2.5"/>
+          <text x="0" y="6" text-anchor="middle" font-family="Fraunces, serif" font-size="14" font-weight="500" fill="#1F2D44" font-style="italic">III</text>
+          <text x="0" y="34" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="#2A1410" font-weight="600" letter-spacing="1">HINDU TEMPLE</text>
+          <text x="0" y="46" text-anchor="middle" font-family="Fraunces, serif" font-style="italic" font-size="9" fill="#5B3F30">30 min</text>
+        </g>
+
+        <g class="stop-marker" transform="translate(478 318)" data-label="Stop IV · included" data-moment="Crisp dosa. Hot filter coffee. The day winding down.">
+          <circle r="20" fill="#F1E6CE" stroke="#1F4F47" stroke-width="2.5"/>
+          <text x="0" y="6" text-anchor="middle" font-family="Fraunces, serif" font-size="13" font-weight="500" fill="#1F4F47" font-style="italic">IV</text>
+          <text x="0" y="-30" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="#2A1410" font-weight="600" letter-spacing="1">TASTING</text>
+          <text x="0" y="-19" text-anchor="middle" font-family="Fraunces, serif" font-style="italic" font-size="9" fill="#5B3F30">30 min · included</text>
+        </g>
+
+        <text x="20" y="345" font-family="JetBrains Mono, monospace" font-size="8" fill="#5B3F30" font-weight="500" letter-spacing="1.6" opacity="0.8">SLOW WALK · ~1.3 KM · NW → SE · 2 HOURS</text>
+      </svg>
+      <p class="route-caption mono">Hover any stop for the moment it holds.</p>
+    </div>
+
+    <!-- STOPS DETAIL -->
+    <div class="stops" style="margin-top: 4rem">
+
+      <div class="stop reveal">
+        <div class="roman">I<small>STOP · 30 min</small></div>
+        <div class="body-content">
+          <h3>Where colour does the introducing.</h3>
+          <p>The walk begins at one of Singapore's most photographed heritage houses — pastel rainbow, early-20th-century, built by a Chinese confectioner who ran a sweet factory in this Indian neighbourhood. The story behind why it's painted that way, why a Chinese villa sits in the middle of Little India, and why it's still standing tells you more about Singapore than any guidebook will.</p>
+        </div>
+      </div>
+
+      <div class="stop reveal">
+        <div class="roman">II<small>STOP · 30 min</small></div>
+        <div class="body-content">
+          <h3>Old shophouses, new murals, living trades.</h3>
+          <p>Quieter back lanes where ornate shophouse facades sit beside contemporary street art, and old trades — garland threading, gold weighing, sari folding — still happen at the same windows they have for decades. A slower stretch: details to notice, time to photograph at your own pace.</p>
+        </div>
+      </div>
+
+      <div class="stop reveal">
+        <div class="roman">III<small>STOP · 30 min</small></div>
+        <div class="body-content">
+          <h3>Inside a working Hindu temple.</h3>
+          <p>Shoes off, voices low. You step into a Hindu temple older than independence, watch what daily ritual looks like, and decode the symbolism on the gopuram tower — every figure on it is part of a story. If a mosque or church is on the same stretch, you'll pause there too — three faiths share these few hundred metres.</p>
+        </div>
+      </div>
+
+      <div class="stop reveal">
+        <div class="roman">IV<small>STOP · 30 min · included</small></div>
+        <div class="body-content">
+          <h3>A South Indian tasting &amp; a quiet finish.</h3>
+          <p>The walk ends with a small vegetarian bite at a beloved South Indian institution — a crisp dosa or warm vada, paired with hot filter coffee or masala chai. <strong>All included in the price.</strong> The last twenty minutes are unhurried: sit, taste, and leave with a hand-drawn list of places worth coming back to alone.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─── TASTES ───────────────────────────── -->
+<section style="padding-top: 0">
+  <div class="wrap">
+    <div class="section-header reveal">
+      <span class="num mono">§ V &middot; The Little List</span>
+      <h2>The little list <br>you'll leave with.</h2>
+    </div>
+    <div class="reveal" style="max-width: 660px; margin-bottom: 2rem">
+      <p class="body" style="color: var(--ink-soft); font-size: 1.08rem">Not all of them are named here — half the joy is the discovery. On the day, you'll find:</p>
+    </div>
+
+    <div class="tastes reveal">
+      <div class="taste">
+        <span class="num">№ 01</span>
+        <h3>A hidden café for filter coffee</h3>
+        <p>Tucked behind a shopfront most people walk past. The kind of filter coffee that tastes like someone's grandmother is making it in the back. Two stools, no signage, perfect.</p>
+      </div>
+      <div class="taste">
+        <span class="num">№ 02</span>
+        <h3>A beloved South Indian vegetarian institution</h3>
+        <p>A name three generations of locals would recognise. Crisp dosa, sambar that tastes like a temple kitchen, and a queue that moves faster than it looks.</p>
+      </div>
+      <div class="taste">
+        <span class="num">№ 03</span>
+        <h3>A century-old sweet shop</h3>
+        <p>Where the jalebi is still pressed by hand and the laddoos arrive warm if you go at the right hour. Bring small notes.</p>
+      </div>
+      <div class="taste">
+        <span class="num">№ 04</span>
+        <h3>A spice shop that smells like a memory</h3>
+        <p>Open sacks of cardamom, fenugreek, dried chillies, asafoetida. Even if you never cook with any of it, the air is worth standing in for a minute.</p>
+      </div>
+    </div>
+
+    <p class="mono reveal" style="margin-top: 1.8rem; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.2em; color: var(--ink-soft)">↳ Exact spots, walking notes, and the full hand-drawn list are shared in person, on the day.</p>
+  </div>
+</section>
+
+<!-- ─── WHO ──────────────────────────────── -->
+<section>
+  <div class="wrap">
+    <div class="section-header reveal">
+      <span class="num mono">§ VI &middot; Compatibility</span>
+      <h2>Who this <br>is for.</h2>
+    </div>
+    <div class="dual reveal">
+      <div class="dual-card yes">
+        <div class="head">You'll love it if</div>
+        <ul>
+          <li>You'd rather understand a neighbourhood than photograph it</li>
+          <li>You like walking slowly and asking questions</li>
+          <li>You're curious about migrant histories, faith, and food</li>
+          <li>You're travelling solo, as a couple, or in a small group</li>
+        </ul>
+      </div>
+      <div class="dual-card no">
+        <div class="head">Maybe not for you if</div>
+        <ul>
+          <li>You want a fast tick-the-box landmarks tour</li>
+          <li>You're after a party or pub crawl</li>
+          <li>A relaxed two-hour walk on flat ground isn't comfortable</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── BRING ────────────────────────────── -->
+<div class="bring">
+  <div class="wrap reveal">
+    <p>Comfortable shoes. A water bottle. A hat or small umbrella for Singapore's two reliable weathers — sun and rain. If you'd like to step inside a temple, modest clothing — covered shoulders and knees. Otherwise, just an open afternoon and a curious eye.</p>
+  </div>
+</div>
+
+<!-- ─── CTA ──────────────────────────────── -->
+<div class="cta">
+  <div class="wrap">
+    <!-- kolam ornament -->
+    <svg class="kolam" viewBox="0 0 80 30" aria-hidden="true" style="margin-bottom: 2.4rem">
+      <g fill="currentColor">
+        <circle cx="10" cy="15" r="1.5"/>
+        <circle cx="20" cy="15" r="1.5"/>
+        <circle cx="30" cy="15" r="1.5"/>
+        <circle cx="40" cy="15" r="1.5"/>
+        <circle cx="50" cy="15" r="1.5"/>
+        <circle cx="60" cy="15" r="1.5"/>
+        <circle cx="70" cy="15" r="1.5"/>
+      </g>
+      <g fill="none" stroke="currentColor" stroke-width="1">
+        <path d="M10 15 Q15 5 20 15 Q25 25 30 15 Q35 5 40 15 Q45 25 50 15 Q55 5 60 15 Q65 25 70 15"/>
+      </g>
+    </svg>
+    <div class="cta-grid">
+      <div class="reveal">
+        <h2>Ready to <em>walk?</em></h2>
+        <p>Two slots a day — <strong>08–10 AM</strong> or <strong>06–08 PM</strong>. Small group only, usually 2 to 6 guests, so each walk stays personal. A South Indian bite and filter coffee or chai are included.</p>
+      </div>
+      <div class="reveal" style="text-align: left">
+        <a class="btn" href="REPLACE_WITH_AIRBNB_LISTING_URL" target="_blank" rel="noopener">
+          Book on Airbnb <span class="arrow">→</span>
+        </a>
+        <p class="cta-meta">Heritage Walk · Little India &amp; Farrer Park · Singapore</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <span>Slow Press · No. 01</span>
+      <span>Hosted by a <b>Singapore local</b> · Independent of Airbnb</span>
+      <span>© MMXXVI</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // scroll reveal
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // map hover tooltip
+  (function(){
+    const tip = document.createElement('div');
+    tip.className = 'route-tip';
+    tip.innerHTML = '<span class="label"></span><span class="moment"></span>';
+    document.body.appendChild(tip);
+    const lbl = tip.querySelector('.label');
+    const mom = tip.querySelector('.moment');
+
+    const markers = document.querySelectorAll('.route-svg .stop-marker, .route-svg .meeting-point');
+
+    function show(el){
+      const rect = el.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2 - 14;
+      lbl.textContent = el.dataset.label || '';
+      mom.textContent = el.dataset.moment || '';
+      tip.style.left = cx + 'px';
+      tip.style.top = cy + 'px';
+      requestAnimationFrame(() => tip.classList.add('in'));
+    }
+    function hide(){ tip.classList.remove('in') }
+
+    markers.forEach(m => {
+      m.addEventListener('mouseenter', () => show(m));
+      m.addEventListener('mouseleave', hide);
+      m.addEventListener('focus', () => show(m));
+      m.addEventListener('blur', hide);
+      m.setAttribute('tabindex', '0');
+      m.setAttribute('role', 'button');
+      m.setAttribute('aria-label', (m.dataset.label || '') + ' — ' + (m.dataset.moment || ''));
+    });
+
+    window.addEventListener('scroll', hide, { passive: true });
+  })();
+</script>
+
+</body>
+</html>
